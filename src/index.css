@@ -1,0 +1,301 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 262.1 83.3% 57.8%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 262.1 83.3% 57.8%;
+    --radius: 0.75rem;
+
+    /* Enhanced Company Theme */
+    --company-primary: 262.1 83.3% 57.8%;
+    --company-secondary: 240 85% 65%;
+    --company-accent: 260 80% 70%;
+    --company-glow: 262.1 90% 70%;
+    
+    /* Consistent Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--company-primary)), hsl(var(--company-secondary)), hsl(var(--company-accent)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--company-secondary)), hsl(var(--company-accent)), hsl(280 75% 72%));
+    --gradient-soft: linear-gradient(135deg, hsl(var(--company-primary) / 0.1), hsl(var(--company-secondary) / 0.08), hsl(var(--company-accent) / 0.05));
+    --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+    --gradient-hero: linear-gradient(135deg, #0f172a 0%, #1e293b 15%, hsl(var(--company-primary)) 60%, hsl(var(--company-secondary)) 80%, hsl(var(--company-accent)) 100%);
+    
+    /* Consistent Shadows & Effects */
+    --shadow-elegant: 0 20px 25px -5px hsl(var(--company-primary) / 0.15), 0 10px 10px -5px hsl(var(--company-primary) / 0.1);
+    --shadow-glow: 0 0 40px hsl(var(--company-glow) / 0.6);
+    --shadow-card: 0 4px 15px hsl(240 10% 3.9% / 0.08);
+    --shadow-floating: 0 25px 50px -12px hsl(240 10% 3.9% / 0.25);
+
+    /* Consistent Animations */
+    --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --transition-spring: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 94.1%;
+
+    /* Enhanced Company Theme - Dark Mode */
+    --company-primary: 262.1 83.3% 67.8%;
+    --company-secondary: 240 85% 70%;
+    --company-accent: 260 80% 75%;
+    --company-glow: 262.1 90% 80%;
+    
+    /* Consistent Gradients - Dark */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--company-primary)), hsl(var(--company-secondary)), hsl(var(--company-accent)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--company-secondary)), hsl(var(--company-accent)), hsl(280 75% 78%));
+    --gradient-soft: linear-gradient(135deg, hsl(var(--company-primary) / 0.2), hsl(var(--company-secondary) / 0.15), hsl(var(--company-accent) / 0.1));
+    --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+    --gradient-hero: linear-gradient(135deg, #0f172a 0%, #1e293b 15%, hsl(var(--company-primary)) 60%, hsl(var(--company-secondary)) 80%, hsl(var(--company-accent)) 100%);
+    
+    /* Consistent Shadows & Effects - Dark */
+    --shadow-elegant: 0 20px 25px -5px hsl(var(--company-primary) / 0.3), 0 10px 10px -5px hsl(var(--company-primary) / 0.2);
+    --shadow-glow: 0 0 40px hsl(var(--company-glow) / 0.4);
+    --shadow-card: 0 4px 15px hsl(0 0% 0% / 0.3);
+    --shadow-floating: 0 25px 50px -12px hsl(0 0% 0% / 0.5);
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 94.1%;
+    --sidebar-primary-foreground: 240 5.9% 10%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  /* Company Theme Components */
+  .company-gradient {
+    background: var(--gradient-primary);
+  }
+  
+  .company-gradient-accent {
+    background: var(--gradient-accent);
+  }
+  
+  .company-gradient-soft {
+    background: var(--gradient-soft);
+  }
+  
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glass & Card Effects */
+  .glass-card {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .floating-card {
+    background: hsl(var(--card) / 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid hsl(var(--border) / 0.3);
+    box-shadow: var(--shadow-card);
+    transition: var(--transition-spring);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .floating-card:hover {
+    transform: translateY(-8px);
+    background: hsl(var(--card) / 0.9);
+    border: 1px solid hsl(var(--border) / 0.5);
+    box-shadow: var(--shadow-floating);
+  }
+
+  /* Shadow & Effect Utilities */
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-floating {
+    box-shadow: var(--shadow-floating);
+  }
+
+  .glow-effect {
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Transition Utilities */
+  .smooth-transition {
+    transition: var(--transition-smooth);
+  }
+
+  .spring-transition {
+    transition: var(--transition-spring);
+  }
+
+  /* Enhanced animations */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: var(--shadow-card); }
+    50% { box-shadow: var(--shadow-glow); }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+  
+  /* Dark mode adjustments */
+  .dark .glass-card {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .dark .floating-card {
+    background: hsl(var(--card) / 0.6);
+    border: 1px solid hsl(var(--border) / 0.2);
+    box-shadow: var(--shadow-card);
+  }
+  
+  .dark .floating-card:hover {
+    background: hsl(var(--card) / 0.8);
+    border: 1px solid hsl(var(--border) / 0.4);
+    box-shadow: var(--shadow-floating);
+  }
+
+  /* WhatsApp Float Button */
+  .whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 40px;
+    right: 40px;
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    color: white;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: var(--shadow-floating);
+    z-index: 1000;
+    transition: var(--transition-spring);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .whatsapp-float:hover {
+    transform: scale(1.15) rotate(5deg);
+    box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6), 0 0 30px rgba(37, 211, 102, 0.4);
+  }
+
+  /* Utility Classes for Quick Access */
+  .text-company-primary {
+    color: hsl(var(--company-primary));
+  }
+
+  .text-company-secondary {
+    color: hsl(var(--company-secondary));
+  }
+
+  .text-company-accent {
+    color: hsl(var(--company-accent));
+  }
+
+  .bg-company-primary {
+    background-color: hsl(var(--company-primary));
+  }
+
+  .bg-company-secondary {
+    background-color: hsl(var(--company-secondary));
+  }
+
+  .bg-company-accent {
+    background-color: hsl(var(--company-accent));
+  }
+
+  .border-company-primary {
+    border-color: hsl(var(--company-primary));
+  }
+
+  .border-company-secondary {
+    border-color: hsl(var(--company-secondary));
+  }
+
+  .border-company-accent {
+    border-color: hsl(var(--company-accent));
+  }
+}
